@@ -1,0 +1,23 @@
+int MICROFONO = A0;
+int BUZZER = ;
+int SONIDO = 500;
+int V_sonido;
+
+void setup() {
+  // put your setup code here, to run once:
+pinMode(MICROFONO, INPUT);
+pinMode(BUZZER, OUTPUT);
+Serial.begin(9600);
+}
+
+void loop() {
+  // put your main code here, to run repeatedly:
+ V_sonido = analogRead(MICROFONO);
+Serial.print(V_sonido);
+if (V_sonido > SONIDO){
+tone (BUZZER, 1000);
+}
+else{
+noTone(BUZZER);
+}
+}
